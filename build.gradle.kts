@@ -84,7 +84,7 @@ tasks.withType<ProcessResources> {
         "minecraft_version" to libs.versions.minecraft.get(),
     )
     inputs.properties(resourcesVars)
-    filesMatching(listOf("fabric.mod.json", "*.mixins.json")) { expand(resourcesVars) }
+    filesMatching(listOf("fabric.mod.json")) { expand(inputs.properties) }
 }
 
 java {
