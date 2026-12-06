@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# vim: fixeol eol expandtab tabstop=4 shiftwidth=4
 set -o errexit
 set -o nounset
 set -o pipefail
@@ -7,18 +8,18 @@ shopt -s patsub_replacement
 shopt -s nullglob
 
 if [[ "$#" != 2 ]]; then
-	echo "Usage: rename <new mod name> <new mod display name>"
-	exit 1
+    echo "Usage: rename <new mod name> <new mod display name>"
+    exit 1
 fi
 name="$1"
 if ! [[ "$name" =~ ^[a-zA-Z][a-zA-Z0-9]*$ ]]; then
-	echo "Invalid mod name"
-	exit 1
+    echo "Invalid mod name"
+    exit 1
 fi
 displayName="$2"
 if ! [[ "$displayName" =~ ^[[:print:]]+$ ]]; then
-	echo "Invalid mod display name"
-	exit 1
+    echo "Invalid mod display name"
+    exit 1
 fi
 
 displayNameEscaped="${displayName//[\"\\$]/\\&}"
@@ -26,22 +27,22 @@ displayNameEscaped="${displayName//[\"\\$]/\\&}"
 lowercase="$(printf "%s" "$name" | tr '[:upper:]' '[:lower:]')"
 IFS=''
 for i in src/**/*.{java,json,classtweaker} gradle.properties build.gradle.kts settings.gradle.kts; do
-	content="$(<"$i")"
-	content="${content//modtemplate/"$lowercase"}"
-	content="${content//ModTemplate/"$name"}"
-	content="${content//Mod Template/"$displayNameEscaped"}"
-	printf "%s" "$content" > "$i"
-	echo "Modified \`${i}'"
+    content="$(<"$i")"
+    content="${content//modtemplate/"$lowercase"}"
+    content="${content//ModTemplate/"$name"}"
+    content="${content//Mod Template/"$displayNameEscaped"}"
+    printf "%s" "$content" >"$i"
+    echo "Modified \`${i}'"
 done
 function rename_directories() {
-	from="$1"
-	to="$2"
-	shift
-	shift
-	mapfile -td '' FILES < <(printf "%s\0" "$@" | tac -s '') # loop files backwards, so directories are renamed after their children
-	for i in "${FILES[@]}"; do
-		rename -av -- "$from" "$to" "$i" || true
-	done
+    from="$1"
+    to="$2"
+    shift
+    shift
+    mapfile -td '' FILES < <(printf "%s\0" "$@" | tac -s '') # loop files backwards, so directories are renamed after their children
+    for i in "${FILES[@]}"; do
+        rename -av -- "$from" "$to" "$i" || true
+    done
 }
 rename_directories ModTemplate "$name" src/**/*
 rename_directories modtemplate "$lowercase" src/**/*
