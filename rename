@@ -24,7 +24,7 @@ displayNameEscaped="${displayName//[\"\\$]/\\&}"
 
 lowercase="$(printf "%s" "$name" | tr '[:upper:]' '[:lower:]')"
 IFS=''
-for i in src/**/*.{java,json,classtweaker} gradle.properties build.gradle.kts settings.gradle.kts; do
+for i in src/**/*.{scala,java,json,classtweaker} gradle.properties build.gradle.kts settings.gradle.kts; do
 	content="$(<"$i")"
 	content="${content//modtemplate/"$lowercase"}"
 	content="${content//ModTemplate/"$name"}"

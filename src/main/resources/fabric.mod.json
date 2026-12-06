@@ -16,10 +16,16 @@
   "accessWidener": "modtemplate.classtweaker",
   "entrypoints": {
     "main": [
-      "me.sophur.modtemplate.ModTemplateMain"
+      {
+        "adapter": "scala",
+        "value": "me.sophur.modtemplate.ModTemplateMain"
+      }
     ],
     "client": [
-      "me.sophur.modtemplate.client.ModTemplateClient"
+      {
+        "adapter": "scala",
+        "value": "me.sophur.modtemplate.client.ModTemplateClient"
+      }
     ]
   },
   "mixins": [
@@ -32,6 +38,7 @@
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",
     "fabric-api": "*",
-    "minecraft": "${minecraft_version}"
+    "minecraft": "${minecraft_version}",
+    "krysztal-language-scala": ">=${krysztal_language_scala_version}"
   }
 }

@@ -3,8 +3,10 @@ minecraft = "26.1.2"
 
 fabric_loader = "0.19.5"
 fabric_loom = "1.18-SNAPSHOT"
-
 fabric_api = "0.155.3+26.1.2"
+
+scala = "3.9.0"
+krysztalLanguageScala = "3.7.0"
 
 modPublishPlugin = "2.2.1"
 
@@ -25,3 +27,6 @@ fabric_api = { group = "net.fabricmc.fabric-api", name = "fabric-api", version.r
 modMenu = { group = "maven.modrinth", name = "modmenu", version.ref = "modMenu" }
 noChatRestrictions = { group = "maven.modrinth", name = "no-chat-restrictions", version.ref = "noChatRestrictions" }
 sodium = { group = "maven.modrinth", name = "sodium", version.ref = "sodium" }
+
+scala3 = { group = "org.scala-lang", name = "scala3-library_3", version.ref = "scala" }
+krysztalLanguageScala = { group = "maven.modrinth", name = "krysztal-language-scala", version.ref = "krysztalLanguageScala" }

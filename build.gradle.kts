@@ -1,5 +1,6 @@
 plugins {
     java
+    scala
     alias(libs.plugins.fabric.loom)
     alias(libs.plugins.modPublishPlugin)
 }
@@ -66,6 +67,8 @@ dependencies {
 
     implementation(libs.fabric.loader)
     implementation(libs.fabric.api)
+    implementation(libs.scala3)
+    implementation(libs.krysztalLanguageScala)
 
     localRuntime(libs.modMenu)
     localRuntime(libs.noChatRestrictions)
@@ -83,6 +86,7 @@ tasks.withType<ProcessResources> {
         "fabric_loader_version" to libs.versions.fabric.loader.get(),
         "fabric_api_version" to libs.versions.fabric.api.get(),
         "minecraft_version" to libs.versions.minecraft.get(),
+        "krysztal_language_scala_version" to libs.versions.krysztalLanguageScala.get(),
     )
     inputs.properties(resourcesVars)
     filesMatching(listOf("fabric.mod.json")) { expand(inputs.properties) }
@@ -93,11 +97,17 @@ java {
 
     sourceCompatibility = JavaVersion.VERSION_25
     targetCompatibility = JavaVersion.VERSION_25
+
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
 }
 
 tasks.withType<JavaCompile> {
     options.encoding = "UTF-8"
     options.release = 25
+}
+
+tasks.withType<ScalaCompile> {
+    scalaCompileOptions.encoding = "UTF-8"
 }
 
 tasks.jar {
