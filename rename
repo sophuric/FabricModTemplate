@@ -4,6 +4,7 @@ set -o nounset
 set -o pipefail
 shopt -s globstar
 shopt -s patsub_replacement
+shopt -s nullglob
 
 if [[ "$#" != 2 ]]; then
 	echo "Usage: rename <new mod name> <new mod display name>"
